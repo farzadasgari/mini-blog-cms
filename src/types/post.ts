@@ -17,6 +17,8 @@ export interface Post {
 
 export type PostWithAuthor = Post & { author: Author }
 
-export type PostsResponse =
-  | { status: "success"; data: Post[] }
+export type ApiResult<T> =
+  | { status: "success"; data: T }
   | { status: "error"; message: string }
+
+export type PostsResponse = ApiResult<Post[]>
