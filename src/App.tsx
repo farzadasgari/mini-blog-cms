@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
-import { PostList } from "./components/posts/PostList" 
-import { fetchJson } from "./lib/api-client"
+import { PostList } from "./components/posts/PostList"
+import { getPosts } from "./api/posts"
 import { PostDetails } from "./components/posts/PostDetails"
 import { findById } from "./lib/collection"
 import type { Post } from "./types/post"
@@ -13,7 +13,7 @@ function App() {
 
   useEffect(() => {
     let ignore = false
-    fetchJson<Post[]>("/posts?_limit=10").then((data) => {
+    getPosts().then((data) => {
       if (!ignore) setPosts(data)
     }).catch((err: unknown) => {
       if (!ignore) setError(err instanceof Error ? err.message : "Unknown error")
