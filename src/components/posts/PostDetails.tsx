@@ -1,13 +1,17 @@
-import type { Post } from "../../types/post"
+import { usePost } from "../../hooks/use-posts"
 
 interface PostDetailsProps {
-    post: Post | undefined
+    postId: number | null
 }
 
-export function PostDetails({ post }: PostDetailsProps) {
-    if (!post) {
-        return <p className="text-gray-500">Select a post to see its details</p>
-    }
+export function PostDetails({ postId }: PostDetailsProps) {
+    const postQuery = usePost(postId)
+
+    if (postId === null) return <p className="text-gray-500">Select a post to see its details</p>
+    if (postQuery.isPending) return <p className="text-gray-500">Loading post...</p>
+    if (postQuery.isError) return <p className="text-red-600">{postQuery.error.message}</p>
+
+    const post = postQuery.data
 
     return (
         <article className="rounded-xl border p-6">
