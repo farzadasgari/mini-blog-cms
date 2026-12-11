@@ -22,3 +22,5 @@ export type ApiResult<T> =
   | { status: "error"; message: string }
 
 export type PostsResponse = ApiResult<Post[]>
+
+export type NewPost = Omit<Post, "id">

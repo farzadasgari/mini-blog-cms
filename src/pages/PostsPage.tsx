@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { PostList } from "../components/posts/PostList";
 import { usePosts, postKeys } from "../hooks/use-posts";
+import { QuickCreatePost } from "../components/posts/QuickCreatePost";
 
 export function PostsPage() {
     const navigate = useNavigate()
@@ -22,6 +23,7 @@ export function PostsPage() {
                 <button type="button" onClick={handleRefresh} className="rounded border px-3 py-1 text-sm">
                     {postsQuery.isFetching ? "Refreshing..." : "Refresh"}
                 </button>
+                <QuickCreatePost />
                 <PostList posts={postsQuery.data} onSelect={(postId) => navigate(`/posts/${postId}`)} />
             </div>
         </main>
