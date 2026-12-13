@@ -1,29 +1,40 @@
 import type { ReactNode } from "react";
-import type { Post } from "../../types/post";
+import { Link } from "react-router";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { cn } from "@/lib/utils";
+import type { Post } from "@/types/post";
 
 
 interface PostCardProps {
     post: Post
-    isSelected?: boolean
-    onSelect: (postId: number) => void
+    className?: string
     children?: ReactNode
 }
 
-export function PostCard({ post, isSelected = false, onSelect, children }: PostCardProps) {
+export function PostCard({ post, className, children }: PostCardProps) {
     return (
-        <article className={`rounded-xl border p-4 ${isSelected ? "border-rose-600 bg-rose-50" : "border-gray-200"}`}>
-            <h3 className="font-semibold">{post.title}</h3>
-            <p className="mt-1 line-clamp-2 text-sm text-gray-600">{post.body}</p>
-
-            <div className="mt-3 flex gap-3">
-                <button type="button"
-                    onClick={() => onSelect(post.id)}
-                    className="text-sm text-rose-700"
-                >
-                    Read more
-                </button>
+        <Card className={cn("transition-shadow hover:shadow-md", className)}>
+            <CardHeader>
+                <CardTitle className="line-clamp-1">{post.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="line-clamp-2 text-sm text-muted-foreground">
+                    {post.body}
+                </p>
+            </CardContent>
+            <CardFooter className="gap-2">
+                <Button asChild size="sm">
+                    <Link to={`/posts/${post.id}`}>Read more</Link>
+                </Button>
                 {children}
-            </div>
-        </article>
+            </CardFooter>
+        </Card>
     )
 }

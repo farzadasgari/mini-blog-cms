@@ -4,10 +4,9 @@ import { PostCard } from "./PostCard";
 
 interface PostListProps {
     posts: Post[]
-    onSelect: (postId: number) => void
 }
 
-export function PostList({ posts, onSelect }: PostListProps) {
+export function PostList({ posts }: PostListProps) {
     const [query, setQuery] = useState("")
 
     function handleQueryChange(event: ChangeEvent<HTMLInputElement>) {
@@ -31,7 +30,7 @@ export function PostList({ posts, onSelect }: PostListProps) {
             
             {
                 visiblePosts.map((post) => (
-                    <PostCard key={post.id} post={post} onSelect={onSelect} />
+                    <PostCard key={post.id} post={post} />
                 ))
             }
         </section>

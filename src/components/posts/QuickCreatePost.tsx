@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { useCreatePost } from "../../hooks/use-post-mutations";
+import { useCreatePost } from "@/hooks/use-post-mutations";
 
 export function QuickCreatePost() {
     const [title, setTitle] = useState("")
