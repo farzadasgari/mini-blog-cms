@@ -13,8 +13,8 @@ export function PostDetailsPage() {
     const navigate = useNavigate()
     const deletePost = useDeletePost()
     
-    if (postQuery.isPending) return <p className="p-8">Loading post...</p>
-    if (postQuery.isError) return <p className="p-8 text-red-600">{postQuery.error.message}</p>
+    if (postQuery.isPending) return <p>Loading post...</p>
+    if (postQuery.isError) return <p className="text-red-600">{postQuery.error.message}</p>
 
     const post = postQuery.data
 
@@ -30,7 +30,7 @@ export function PostDetailsPage() {
     }
 
     return (
-        <main className="mx-auto max-w-3xl p-8">
+        <div className="max-w-3xl space-y-4">
             <Link to="/" className="text-sm text-rose-700">
                 ← Back to posts
             </Link>
@@ -60,6 +60,6 @@ export function PostDetailsPage() {
                     {deletePost.isPending ? "Deleting…" : "Delete"}
                 </button>
             </div>
-        </main>
+        </div>
     )
 }

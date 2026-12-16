@@ -2,10 +2,12 @@ import { useState } from "react"
 import { PostsTable } from "@/components/posts/PostsTable"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { usePosts } from "@/hooks/use-posts"
 import { useUsers } from "@/hooks/use-users"
 import { DeletePostDialog } from "@/components/posts/DeletePostDialog"
+import { EmptyState } from "@/components/layout/EmptyState"
 import type { Post } from "@/types/post"
 
 export function DashboardPage() {
@@ -15,9 +17,9 @@ export function DashboardPage() {
   const [authorFilter, setAuthorFilter] = useState("all")
   const [postToDelete, setPostToDelete] = useState<Post | null>(null)
 
-  if (postsQuery.isPending) return <p className="p-8">Loading posts...</p>
-  if (postsQuery.isError) return <p className="p-8 text-destructive">{postsQuery.error.message}</p>
-
+  if (postsQuery.isPending) return <p>Loading posts...</p>
+  if (postsQuery.isError) return <p className="text-destructive">{postsQuery.error.message}</p>
+  
   const visiblePosts = postsQuery.data.filter((post) => {
     const matchesAuthor = authorFilter === "all" || post.userId === Number(authorFilter)
     const matchesQuery = post.title.toLowerCase().includes(query.trim().toLowerCase())
@@ -55,7 +57,21 @@ export function DashboardPage() {
               </SelectContent>
             </Select>
           </div>
-          <PostsTable posts={visiblePosts} authors={authors} onDelete={setPostToDelete} />
+          {visiblePosts.length === 0 ? (
+            <EmptyState title="No posts found" description="Try another title or author"
+            action={
+              <Button variant="outline" size="sm" onClick={() => {
+                setQuery("")
+                setAuthorFilter("all")
+                }}
+              >
+                Clear filters
+              </Button>
+            }
+            />
+          ) : (
+            <PostsTable posts={visiblePosts} authors={authors} onDelete={setPostToDelete} />
+          )}
         </CardContent>
       </Card>
       <DeletePostDialog post={postToDelete} onClose={() => setPostToDelete(null)} />
