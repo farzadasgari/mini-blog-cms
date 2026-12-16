@@ -1,4 +1,4 @@
-import { LayoutDashboard, Newspaper, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Newspaper, SquarePen, type LucideIcon } from "lucide-react";
 import { NavLink } from "react-router";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,7 @@ interface NavItem {
 const navItems: NavItem[] = [
     { to: "/", label: "Posts", icon: Newspaper, end: true },
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/posts/new", label: "New post", icon: SquarePen }
 ]
 
 function linkClass({ isActive }: {isActive: boolean}) {

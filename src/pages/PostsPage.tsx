@@ -1,7 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { PostList } from "@/components/posts/PostList";
-import { QuickCreatePost } from "@/components/posts/QuickCreatePost";
 import { usePosts, postKeys } from "@/hooks/use-posts";
 import { Button } from "@/components/ui/button";
 
@@ -28,7 +27,6 @@ export function PostsPage() {
                     </Button>
                 }
             />
-            <QuickCreatePost />
             <PostList posts={postsQuery.data} />
         </>
     ) 
